@@ -1169,6 +1169,26 @@ describe('Prison Register controller', () => {
           },
         )
       })
+
+      it('will redirect to prison register details once the address is updated', async () => {
+        req.body = {
+          prisonId: 'CFI',
+          addressId: '123',
+        }
+        await controller.submitDeleteWelshPrisonAddress(req, res)
+        expect(res.redirect).toHaveBeenCalledWith('/prison-register/details?id=CFI&action=UPDATED')
+      })
+
+      it('will not confirm the update if the prison register rejects it', async () => {
+        req.body = {
+          prisonId: 'CFI',
+          addressId: '123',
+        }
+        hmppsAgencyRegisterApiService.updateAddressWithWelshPrisonAddress.mockRejectedValue(new Error('Bad request'))
+
+        await expect(controller.submitDeleteWelshPrisonAddress(req, res)).rejects.toThrow('Bad request')
+        expect(res.redirect).not.toHaveBeenCalled()
+      })
     })
   })
 })
