@@ -409,7 +409,7 @@ export default class PrisonRegisterController {
       addressId: string
     } = trimForm(req.body)
 
-    this.hmppsAgencyRegisterApiService.updateAddressWithWelshPrisonAddress(
+    await this.hmppsAgencyRegisterApiService.updateAddressWithWelshPrisonAddress(
       context(res),
       form.prisonId,
       form.addressId,
