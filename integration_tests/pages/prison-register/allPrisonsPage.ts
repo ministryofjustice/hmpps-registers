@@ -29,6 +29,8 @@ export default class AllPrisonsPage extends AbstractPage {
 
   readonly yoiFilter: Locator
 
+  readonly addNewPrisonButton: Locator
+
   private constructor(page: Page) {
     super(page, 'Prison Register')
     this.mojFilter = page.locator('div.moj-filter')
@@ -44,6 +46,7 @@ export default class AllPrisonsPage extends AbstractPage {
     this.femaleFilter = page.locator('input[value="FEMALE"]')
     this.hmpFilter = page.locator('input[value="HMP"]')
     this.yoiFilter = page.locator('input[value="YOI"]')
+    this.addNewPrisonButton = page.getByRole('button', { name: 'Add a new prison' })
   }
 
   static async verifyOnPage(page: Page): Promise<AllPrisonsPage> {
