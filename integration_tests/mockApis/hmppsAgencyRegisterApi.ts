@@ -1604,8 +1604,8 @@ export default {
 }
 
 // Mock data
-export const albanyPrison: Prison = data.prisonDetails({ types: [] })
-export const moorlandPrison: Prison = data.prisonDetails({
+export const albanyPrison: PrisonDetails = data.prisonDetails({ types: [] })
+export const moorlandPrison: PrisonDetails = data.prisonDetails({
   prisonId: 'MDI',
   prisonName: 'HMP Moorland',
   active: true,
