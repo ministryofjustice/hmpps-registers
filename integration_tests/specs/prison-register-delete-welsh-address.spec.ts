@@ -54,8 +54,7 @@ test.describe('Prison register - delete prison Welsh address', () => {
 
     const updated = await PrisonDetailsPage.verifyOnPage(page, prison.prisonName)
     await expect(updated.prisonUpdatedConfirmationBlock).toBeVisible()
-    // the app redirects without waiting for this request, so it may arrive after the page has loaded
-    await expect.poll(welshAddressUpdates).toEqual([
+    expect(await welshAddressUpdates()).toEqual([
       {
         addressLine1InWelsh: null,
         addressLine2InWelsh: null,
