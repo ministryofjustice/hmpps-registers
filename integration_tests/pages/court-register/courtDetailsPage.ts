@@ -67,6 +67,14 @@ export default class CourtDetailsPage extends AbstractPage {
     return this.rows(key).locator('dd.govuk-summary-list__value')
   }
 
+  /**
+   * The update link for a court field, for example 'name', 'court-type', 'inactive-date' or 'payroll-region'. Each link's
+   * test ID is `update-<field>-link`.
+   */
+  updateLink(field: string): Locator {
+    return this.page.getByTestId(`update-${field}-link`)
+  }
+
   /** The summary list rows with this key, including their update and delete links */
   rows(key: string): Locator {
     return this.page.locator('.govuk-summary-list__row', { has: this.page.locator(`dt:text-is("${key}")`) })
