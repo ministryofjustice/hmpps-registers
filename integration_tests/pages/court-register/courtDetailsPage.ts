@@ -11,6 +11,19 @@ export default class CourtDetailsPage extends AbstractPage {
 
   readonly addEmailAddressLink: Locator
 
+  /** one link for each address, in the order shown */
+  readonly updateAddressLinks: Locator
+
+  readonly deleteAddressLinks: Locator
+
+  readonly updatePhoneNumberLinks: Locator
+
+  readonly deletePhoneNumberLinks: Locator
+
+  readonly updateEmailAddressLinks: Locator
+
+  readonly deleteEmailAddressLinks: Locator
+
   readonly courtCreatedConfirmationBlock: Locator
 
   readonly courtUpdatedConfirmationBlock: Locator
@@ -21,6 +34,12 @@ export default class CourtDetailsPage extends AbstractPage {
     this.addAddressLink = page.getByTestId('add-address-link')
     this.addPhoneNumberLink = page.getByTestId('add-phone-number-link')
     this.addEmailAddressLink = page.getByTestId('add-email-address-link')
+    this.updateAddressLinks = page.getByTestId('update-address-link')
+    this.deleteAddressLinks = page.getByTestId('delete-address-link')
+    this.updatePhoneNumberLinks = page.getByTestId('update-phone-number-link')
+    this.deletePhoneNumberLinks = page.getByTestId('delete-phone-number-link')
+    this.updateEmailAddressLinks = page.getByTestId('update-email-address-link')
+    this.deleteEmailAddressLinks = page.getByTestId('delete-email-address-link')
     this.courtCreatedConfirmationBlock = page.getByTestId('confirm-created')
     this.courtUpdatedConfirmationBlock = page.getByTestId('confirm-updated')
   }
@@ -45,8 +64,11 @@ export default class CourtDetailsPage extends AbstractPage {
    * when a court has several email addresses, give one value for each row.
    */
   value(key: string): Locator {
-    return this.page
-      .locator('.govuk-summary-list__row', { has: this.page.locator(`dt:text-is("${key}")`) })
-      .locator('dd.govuk-summary-list__value')
+    return this.rows(key).locator('dd.govuk-summary-list__value')
+  }
+
+  /** The summary list rows with this key, including their update and delete links */
+  rows(key: string): Locator {
+    return this.page.locator('.govuk-summary-list__row', { has: this.page.locator(`dt:text-is("${key}")`) })
   }
 }
