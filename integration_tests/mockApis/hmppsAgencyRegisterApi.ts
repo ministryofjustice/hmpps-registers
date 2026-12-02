@@ -849,7 +849,8 @@ const stubGetOtherAgencies = (otherAgencies: OtherAgency[]): SuperAgentRequest =
   stubFor({
     request: {
       method: 'GET',
-      urlPattern: '/prison-register/other-agencies.*',
+      // the exact path, with any query string, so it never answers a request for a single agency
+      urlPath: '/prison-register/other-agencies',
     },
     response: {
       status: 200,
@@ -980,7 +981,8 @@ const stubGetHospitals = (hospitals: Hospital[]): SuperAgentRequest =>
   stubFor({
     request: {
       method: 'GET',
-      urlPattern: '/prison-register/hospitals.*',
+      // the exact path, with any query string, so it never answers a request for a single agency
+      urlPath: '/prison-register/hospitals',
     },
     response: {
       status: 200,
@@ -1101,7 +1103,8 @@ const stubGetPoliceCustodySuites = (policeCustodySuites: PoliceCustodySuite[]): 
   stubFor({
     request: {
       method: 'GET',
-      urlPattern: '/prison-register/police-custody-suites.*',
+      // the exact path, with any query string, so it never answers a request for a single agency
+      urlPath: '/prison-register/police-custody-suites',
     },
     response: {
       status: 200,
@@ -1237,7 +1240,8 @@ const stubGetProbationOffices = (probationOffices: ProbationOffice[]): SuperAgen
   stubFor({
     request: {
       method: 'GET',
-      urlPattern: '/prison-register/probation-offices.*',
+      // the exact path, with any query string, so it never answers a request for a single agency
+      urlPath: '/prison-register/probation-offices',
     },
     response: {
       status: 200,
@@ -1471,7 +1475,8 @@ const stubGetAllApprovedPremises = (approvedPremisesList: ApprovedPremises[]): S
   stubFor({
     request: {
       method: 'GET',
-      urlPattern: '/prison-register/approved-premises.*',
+      // the exact path, with any query string, so it never answers a request for a single agency
+      urlPath: '/prison-register/approved-premises',
     },
     response: {
       status: 200,
