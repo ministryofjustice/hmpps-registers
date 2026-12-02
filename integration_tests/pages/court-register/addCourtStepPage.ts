@@ -88,10 +88,13 @@ export default class AddCourtStepPage extends AbstractPage {
     return this.page.locator(`input[name=accessibleAccess][value="${value}"]`)
   }
 
-  /** The autocomplete on a reference data step, such as area or local authority */
+  /**
+   * The autocomplete on a reference data step, such as area or local authority. The page's script replaces the
+   * server's plain input with the autocomplete once the page has loaded, so the input is found by its combobox role.
+   */
   reference(field: AddCourtReferenceField) {
     return {
-      input: this.page.locator(`input#${field}`),
+      input: this.page.locator(`input#${field}[role=combobox]`),
       code: this.page.locator(`#${field}Code`),
       error: this.page.locator(`#${field}-error`),
       suggestion: (description: string) =>

@@ -14,7 +14,10 @@ export type ReferenceField = {
  * region). They share one layout, with element ids taken from the field.
  */
 export default class UpdateAgencyReferencePage extends AbstractPage {
-  /** the autocomplete text input */
+  /**
+   * The autocomplete text input. The page's script replaces the server's plain input with this once the page has
+   * loaded, so it is found by its combobox role to avoid typing into the plain input just before it is removed.
+   */
   readonly input: Locator
 
   /** the hidden input holding the selected code */
@@ -32,7 +35,7 @@ export default class UpdateAgencyReferencePage extends AbstractPage {
 
   private constructor(page: Page, field: ReferenceField, agencyName: string) {
     super(page, `Update ${field.label} for ${agencyName}`)
-    this.input = page.locator(`input#${field.id}`)
+    this.input = page.locator(`input#${field.id}[role=combobox]`)
     this.code = page.locator(`#${field.id}Code`)
     this.suggestionList = page.locator(`#${field.id}__listbox`)
     this.error = page.locator(`#${field.id}-error`)
