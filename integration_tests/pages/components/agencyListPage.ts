@@ -32,6 +32,30 @@ export const hospitalRegister: Register = {
   emptyTestId: 'no-hospitals',
 }
 
+export const otherAgencyRegister: Register = {
+  title: 'Other Agency Register',
+  path: '/other-agency-register',
+  tableTestId: 'other-agencies',
+  addLinkTestId: 'add-other-agency-link',
+  emptyTestId: 'no-other-agencies',
+}
+
+export const policeCustodySuiteRegister: Register = {
+  title: 'Police Custody Suite Register',
+  path: '/police-custody-suite-register',
+  tableTestId: 'police-custody-suites',
+  addLinkTestId: 'add-police-custody-suite-link',
+  emptyTestId: 'no-police-custody-suites',
+}
+
+export const probationOfficeRegister: Register = {
+  title: 'Probation Office Register',
+  path: '/probation-office-register',
+  tableTestId: 'probation-offices',
+  addLinkTestId: 'add-probation-office-link',
+  emptyTestId: 'no-probation-offices',
+}
+
 /**
  * The list page of a register other than prisons and courts. These registers share one layout: a table of agencies
  * with a filter on whether they are active and on their name, and sometimes other filters.
