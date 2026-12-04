@@ -5,12 +5,12 @@
     "moduleResolution": "nodenext",
     "noEmit": true,
     "lib": ["dom", "es2015.promise"],
-    "types": ["cypress", "@playwright/test", "express", "express-session"],
+    "types": ["@playwright/test", "express", "express-session"],
     "esModuleInterop": true,
     "skipLibCheck": true,
     "strictNullChecks": false,
     "strictFunctionTypes": false,
     "noImplicitAny": false
   },
-  "include": ["**/*.ts", "../cypress.config.ts", "../playwright.config.ts"]
+  "include": ["**/*.ts", "../playwright.config.ts"]
 }
