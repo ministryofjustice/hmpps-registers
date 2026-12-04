@@ -10,7 +10,7 @@ Node/TypeScript Express app (GOV.UK Frontend + Nunjucks) that renders the HMPPS 
 - `server/views/pages/<register>/` — Nunjucks templates
 - `server/utils/nunjucksSetup.ts` — Nunjucks filters, including the list filter/checkbox helpers
 - `server/@types/prisonRegisterImport/index.d.ts` — generated from the API's OpenAPI spec, do not edit by hand
-- `integration_tests/` — Cypress specs, page objects and WireMock stubs
+- `integration_tests/` — Playwright specs (`specs/`), page objects (`pages/`) and WireMock stubs (`mockApis/`)
 
 ## Conventions
 
@@ -35,7 +35,7 @@ stale code and tests will fail or pass misleadingly against the previous build.
 2. Stop any existing feature server on port 3007.
 3. Rebuild: `npm run build`
 4. Start it again: `npm run start-feature` and wait for `http://localhost:3007/ping` to return 200.
-5. Run the tests: `npm run int-test` (or `npx cypress run --spec <spec>` for a single spec).
+5. Run the tests: `npm run int-test` (or `npx playwright test integration_tests/specs/<spec>.spec.ts` for a single spec).
 
 Use `npm run start-feature:dev` if you want auto-restart on changes while iterating.
 
