@@ -52,38 +52,32 @@ npm run test-coverage
 
 ### Running integration tests
 
-
-
-For local running, start a test db, redis, and wiremock instance by:
+For local running, start the WireMock (and Redis) containers by:
 
 `docker compose -f docker-compose-test.yml up`
 
-Then run the server in test mode by:
+Then build the app and run the server in test mode by:
 
-`npm run start-feature` (or `npm run start-feature:dev` to run with auto-restart on changes)
+`npm run build && npm run start-feature` (or `npm run start-feature:dev` to rebuild and restart on changes)
 
-The integration tests are moving from Cypress to Playwright (MAPB-1173). Until every spec has moved,
-both run in CI.
+The integration tests use Playwright. The specs are in `integration_tests/specs`, the page objects in
+`integration_tests/pages` and the WireMock stubs in `integration_tests/mockApis`.
 
-Cypress specs are in `integration_tests/integration`. Run them headless with:
-
-`npm run int-test`
-
-Or with the Cypress UI:
-
-`npm run int-test-ui`
-
-Playwright specs are in `integration_tests/specs`. The first time, install the browser with:
+The first time, install the browser with:
 
 `npx playwright install chromium`
 
-Then run them headless with:
+Then run the tests headless with:
 
-`npm run int-test-playwright`
+`npm run int-test`
 
 Or with the Playwright UI:
 
-`npm run int-test-playwright-ui`
+`npm run int-test-ui`
+
+To run a single spec:
+
+`npx playwright test integration_tests/specs/<spec>.spec.ts`
 
 ## Court geographical area
 

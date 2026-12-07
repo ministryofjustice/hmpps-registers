@@ -14,7 +14,7 @@ test.describe('Prison register - activate and deactivate prison', () => {
       hmppsAgencyRegisterApi.stubGetPrison(moorlandPrison),
       hmppsAgencyRegisterApi.stubGetPrison(belmarshPrison),
       hmppsAgencyRegisterApi.stubGetPrisonDetails(moorlandPrison),
-      // the API always returns departments; the Cypress fixture leaves them out
+      // the API always returns departments; the shared belmarshPrison stub data leaves them out
       hmppsAgencyRegisterApi.stubGetPrisonDetails({ ...belmarshPrison, departments: [] }),
       hmppsAgencyRegisterApi.stubUpdatePrison(moorlandPrison),
     ])

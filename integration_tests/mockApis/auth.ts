@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken'
 import { Response } from 'superagent'
 import { UUID } from 'crypto'
-import { stubFor, getRequests } from './wiremock'
+import { stubFor } from './wiremock'
 import tokenVerification from './tokenVerification'
 
 const createToken = (roles: string[]) => {
@@ -17,14 +17,6 @@ const createToken = (roles: string[]) => {
 
   return jwt.sign(payload, 'secret', { expiresIn: '1h' })
 }
-
-const getSignInUrl = (): Promise<string> =>
-  getRequests().then(data => {
-    const { requests } = data.body
-    const stateParam = requests[0].request.queryParams.state
-    const stateValue = stateParam ? stateParam.values[0] : requests[1].request.queryParams.state.values[0]
-    return `/sign-in/callback?code=codexxxx&state=${stateValue}`
-  })
 
 const favicon = () =>
   stubFor({
@@ -103,7 +95,6 @@ const token = (roles: string[]) =>
   })
 
 export default {
-  getSignInUrl,
   stubPing: (): Promise<Array<Response>> => Promise.all([ping(), tokenVerification.stubTokenVerificationPing()]),
   stubSignIn: (roles = ['ROLE_HMPPS_REGISTERS_MAINTAINER']): Promise<Array<Response>> =>
     Promise.all([favicon(), redirect(), signOut(), token(roles), tokenVerification.stubVerifyToken()]),
